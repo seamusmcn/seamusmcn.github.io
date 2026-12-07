@@ -24,12 +24,17 @@ header {
     padding: 0;
     display: flex;      /* flexbox lays the <li> items out in a row instead of stacked */
     flex-wrap: wrap;    /* on a narrow phone screen, links drop to a second line instead of overflowing */
+    justify-content: center;
+    border-left: 1px solid rgba(0, 255, 0, 0.3);
+  }
+  #top-nav #navigation_list li:first-child a {
+    border-left: 1px solid rgba(0, 255, 0, 0.3);
   }
 
   #top-nav #navigation_list li a {
     display: block;     /* makes the whole padded box clickable, not just the text */
     padding: 10px 20px;
-    color: lime;
+    color: var(--link-color, lime);
     text-decoration: none;  /* no underline */
     font-size: 1.1em;
     border-right: 1px solid rgba(0, 255, 0, 0.3);  /* faint divider between links */
@@ -38,10 +43,58 @@ header {
 
   /* Hover: invert colors so the link you're pointing at lights up */
   #top-nav #navigation_list li a:hover {
-    background-color: lime;
-    color: black;
+    background-color: var(--hover-bg, lime);
+    color: var(--hover-text, black);
+  }
+
+  /* HOME PAGE LAYOUT - 3 columns: left | center | right */
+  #home-layout {
+    display: grid;
+    /* 1fr = "one share of the leftover space". The two sides split the extra space evenly,
+       which keeps the center column in the middle. minmax(0, 700px) caps the center at 700px wide. */
+    grid-template-columns: 1fr minmax(0, 700px) 1fr;
+    gap: 20px;                  /* space between the columns */
+    margin-bottom: 30px;
+  }
+
+  .center-box {
+    background-color: rgb(255, 234, 202);
+    color: #2b2b2b;             /* dark text - the site's lime text would be unreadable on this light color */
+    padding: 20px 30px;         /* space between the text and the box edge (top/bottom, left/right) */
+    border-radius: 2px;         /* slightly rounded corners */
+    line-height: 1.6;           /* a bit of space between lines for easier reading */
+    border: 5px ridge rgb(161, 139, 100)
+  }
+
+  .center-box h2 {
+    margin-top: 0;              /* removes the default gap above the first heading */
+  }
+
+  /* On phone-sized screens, stack the columns instead of squeezing them side by side */
+  @media (max-width: 800px) {
+    #home-layout {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .nav-research {
+    --link-color: rgb(255, 93, 17);
+    --hover-bg: rgb(255, 93, 17);
+    --hover-text: black;
+  }
+
+  .nav-projects {
+    --link-color: rgb(0, 207, 121);
+    --hover-bg: rgb(0, 207, 121);
+    --hover-text: black;
   }
   
+  .nav-spotify {
+    --link-color: rgb(235, 0, 156);
+    --hover-bg: rgb(235, 0, 156);
+    --hover-text: black;
+  }
+
   foot {
     background-color: black;
     color: lime;

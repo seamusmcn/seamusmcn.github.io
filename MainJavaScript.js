@@ -244,7 +244,7 @@ if (contactForm) {   // only runs on pages that have the contact form
             });
 
             if (response.ok) {
-                status.textContent = 'Sent. Thank you, I\'l be in touch!';
+                status.textContent = 'Sent. Thank you, I\'ll be in touch!';
                 contactForm.reset();   // clear the boxes
             } else {
                 const data = await response.json();

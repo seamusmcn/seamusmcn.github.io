@@ -7,14 +7,14 @@
     <meta http-equiv="X-UA-Compatible" content="IE=edge"> <!-- # This is just to make sure that the website is responsive to the device that it is on. -->
     <meta content="width=device-width, initial-scale=1.0" name="viewport"> <!-- # This is just to make sure that the website is responsive to the device that it is on. -->
 
-    <title>Seamus' Website</title>  <!-- # So title is just what is going to show up on the tab -->
+    <title>Seamus's Website</title>  <!-- # So title is just what is going to show up on the tab -->
     <link rel="stylesheet" href="css/styleMain.css"> <!-- This is the CSS file that defines our style -->
 
 </head>
 
 <header>  
 
-    <h1>Seamus J. McNulty's Website</h1> 
+    <h1><center>Seamus J. McNulty's Website </center></h1> 
 
 </header>
 
@@ -22,83 +22,38 @@
 <nav id="top-nav">
     <ul id="navigation_list">
         <li><a href="index.html"> Home </a></li>
-        <li><a href="templates/Spotify_buttons.html"> Spotify Buttons </a></li>
-        <!-- <li><a href="CodingAdventures.html"> Coding Adventures</a></li>  -->
+        <li><a href="templates/projects.html" class="nav-projects"> Personal Projects </a></li>
+        <li><a href="templates/research.html" class="nav-research"> Research </a></li>
+        <li><a href="templates/Spotify_buttons.html" class="nav-spotify"> Spotify Buttons </a></li>
     </ul>
 </nav>
 
+<!-- 3-column layout: left | center | right. Left and right are empty placeholders for now (photos, etc. later). -->
+<main id="home-layout">
 
-<ul> 
-    <li> Lets make a list of stuff I want to do</li>
-    <li> Okay step 2</li>
-    <li> and step 3</li>
-</ul>
+    <aside class="side-column left-column">
+        <!-- Future: photo or links go here -->
+    </aside>
 
-<form action="" method="post">
-    <label for="random"> Tell me something!</label>
-    <br>
-    <input type="text" id="random" placeholder="My favorite food is stuffing">
-    <br>
+    <section class="center-box">
+        <h2>Hello.</h2>
+        <p>
+            Websites! What a wonderful invention for the inventive mind -- such a colorful
+            way to portray oneself. Here you have stumbled upon mine. I hope here I can 
+            lay out all my curiousities to professionals and friends alike. 
+            <br>
+            <br>
+            It is too bad that online-profile accessibility is often more consuming, commanding,
+            and reductive rather than liberating. That said, I enjoyed making my website and 
+            I hope it inspires other to become more in touch with their creative side.
+        </p>
+    </section>
 
-    <label for="email"> Gimme your email</label>
-    <br>
-    <input type="email" id="email" placeholder="gogodaddy@yahoo!.gov">
-    <br>
+    <aside class="side-column right-column">
+        <!-- Future: photo or links go here -->
+    </aside>
 
-    <label for="guess"> Guess my favorite number</label>
-    <br>
-    <select name="guess" id="guess">
-        <option value="1">79</option>
-        <option value="2">420</option>
-        <option value="3">18</option>
-        <option value="4">42</option>
-    </select>
-    <br>
-    <br>
-</form>
-
-<table>
-
-</table>
-
-<header> Hello this is the header</header>
-
-<aside> Hello this is the siding</aside>
-<br>
-
-    <p1> 
-        Okay so what should I write here now? How do I change the colors of my webpage. Obviously I want a pitch black background, with lime green text that 
-        is going to make it loo like a 90s website. But I also want it to show off my expertise. So putting in little boxes of gray around text. Links, subpages, links to my github.
-        <br>
-        <br>
-        I guess I'll learn as I go this really doesn't seem too tough. 
-
-    </p1>
-
-<br>
-<br>
-
-<body> Welcome to my webpage! Or truly the only place you'll ever need to use! We have everything. Browse the Seamus Wide Web on the S.S.E. (Seamus Search Engine)! </body>
-
-<br>
-<br>
-
-<div>
-    <p2> 
-        Put in like 'Seamus Search' that is really just Google search bar but with a crappy Seamus search logo above it: <a ref=https://wwww.google.com> Seamus Search </a> 
-    </p2>
-    <br>
-    <img src="Images/penguin_spin.gif" alt="Penguin Spinning" style="width:100px;height:100px;">
-    <br>
-    <p3>
-        <span style ='color:blueviolet'> "* Is this illegal? It sure certaintly feels like it! So to avoid any legal action, I disclaim this is not my own search engine but rather Google's. Wow! Impressive job Google!" </span>
-    </p3>
-
-</div> <!-- this allows you to nest parts of your code in specific regions-->
-
-<foot> Hello this is the foot</foot>
-<search> now you can search!</search>
-<button onClick="alert('Good Job!')"> Click me!</button>
+</main>
 
 
 <br>
@@ -107,7 +62,7 @@
     <!-- Contact form: Formspree receives the submission and emails it to me. MainJavaScript.js sends it in the background so the page doesn't change. -->
     <form id="contact-form" action="https://formspree.io/f/mjyrkkzj" method="post">
         <label for="Message"> Get in contact with me! </label> <br>
-        <textarea id="Message" name="message" required placeholder="Hi Seamus, I would love to discuss the importance of ragtime on each genre of music with you. (Just as an example)" style="width: 500px; height: 100px;"></textarea> <br>
+        <textarea id="Message" name="message" required placeholder="Dear Seamus, I would love to discuss the importance of ragtime on each genre of music with you. (Just as an example)" style="width: 500px; height: 100px;"></textarea> <br>
 
         <label for="Email_add">Leave your email</label> <br>
         <!-- name="email" is special to Formspree: it makes "Reply" in your inbox go to this address -->
