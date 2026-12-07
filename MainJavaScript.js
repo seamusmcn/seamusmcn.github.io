@@ -20,8 +20,11 @@ if (authSuccess === 'true' && userId) {
     console.log("Authentication was not successful or authSuccess parameter missing.");
 }
 
+// NOTE: this file is shared by index.html and Spotify_buttons.html. The "?." means
+// "only attach this if the element exists on this page", otherwise a missing element crashes the whole script.
+
 // Handle Credentials Form Submission
-document.getElementById('spotify-credentials-form').addEventListener('submit', function(event) {
+document.getElementById('spotify-credentials-form')?.addEventListener('submit', function(event) {
     event.preventDefault(); // Prevent the default form submission
 
     // Collect form data
@@ -63,7 +66,7 @@ document.getElementById('spotify-credentials-form').addEventListener('submit', f
 });
 
 // Handle Catalog Form Submission
-document.getElementById('catalog-form').addEventListener('submit', function(event) {
+document.getElementById('catalog-form')?.addEventListener('submit', function(event) {
     event.preventDefault(); // Prevent the default form submission
 
     // Get the selected catalog value from the radio buttons
@@ -119,7 +122,7 @@ document.getElementById('catalog-form').addEventListener('submit', function(even
 
 // Handle Artist.cat Button Click
 document.getElementById('artist-cat-button')
-  .addEventListener('click', async () => {
+  ?.addEventListener('click', async () => {
     const userId = localStorage.getItem('user_id');
     if (!userId) {
       return document.getElementById('status')
@@ -220,3 +223,42 @@ document.getElementById('artist-cat-button')
     btn.insertAdjacentElement('afterend', container);
 
   });
+
+// Handle Contact Form (index.html) - sends to Formspree without leaving the page
+const contactForm = document.getElementById('contact-form');
+
+if (contactForm) {   // only runs on pages that have the contact form
+    contactForm.addEventListener('submit', async (event) => {
+        event.preventDefault();   // stop the browser from navigating to Formspree's page
+
+        const status = document.getElementById('contact-status');
+        const sendButton = contactForm.querySelector('button[type="submit"]');
+        status.textContent = 'Sending...';
+        sendButton.disabled = true;   // stop double-clicks from sending twice
+
+        try {
+            const response = await fetch(contactForm.action, {   // action = the Formspree URL in the HTML
+                method: 'POST',
+                body: new FormData(contactForm),           // collects every field that has a name=""
+                headers: { 'Accept': 'application/json' }  // tells Formspree "reply with data, not a web page"
+            });
+
+            if (response.ok) {
+                status.textContent = 'Sent. Thank you, I\'l be in touch!';
+                contactForm.reset();   // clear the boxes
+            } else {
+                const data = await response.json();
+                // Formspree explains what went wrong in data.errors
+                status.textContent = data.errors
+                    ? data.errors.map(e => e.message).join(', ')
+                    : 'Error... Try again?';
+            }
+        } catch (error) {
+            // fetch only lands here if the request never got through (offline, blocked, etc.)
+            status.textContent = "Couldn't send...  Refresh and try again?";
+            console.error('Contact form error:', error);
+        } finally {
+            sendButton.disabled = false;   // runs whether it worked or not
+        }
+    });
+}

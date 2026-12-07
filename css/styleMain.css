@@ -4,11 +4,42 @@ header {
     font-size: 1.5em;
     box-sizing: border-box;
   }
-  
+
   body {
     background-color: black;
     color: lime;
     font-family: Arial, sans-serif;
+  }
+
+  /* TOP NAV BAR - a horizontal row of page links that sits right under the header card */
+  #top-nav {
+    border-top: 2px solid lime;     /* lime lines above and below make it read as a "bar" */
+    border-bottom: 2px solid lime;
+    margin-bottom: 20px;            /* breathing room before the page content starts */
+  }
+
+  #top-nav #navigation_list {
+    list-style: none;   /* removes the bullet points */
+    margin: 0;
+    padding: 0;
+    display: flex;      /* flexbox lays the <li> items out in a row instead of stacked */
+    flex-wrap: wrap;    /* on a narrow phone screen, links drop to a second line instead of overflowing */
+  }
+
+  #top-nav #navigation_list li a {
+    display: block;     /* makes the whole padded box clickable, not just the text */
+    padding: 10px 20px;
+    color: lime;
+    text-decoration: none;  /* no underline */
+    font-size: 1.1em;
+    border-right: 1px solid rgba(0, 255, 0, 0.3);  /* faint divider between links */
+    transition: background-color 150ms, color 150ms;
+  }
+
+  /* Hover: invert colors so the link you're pointing at lights up */
+  #top-nav #navigation_list li a:hover {
+    background-color: lime;
+    color: black;
   }
   
   foot {
