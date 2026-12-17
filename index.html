@@ -7,7 +7,7 @@
     <meta http-equiv="X-UA-Compatible" content="IE=edge"> <!-- # This is just to make sure that the website is responsive to the device that it is on. -->
     <meta content="width=device-width, initial-scale=1.0" name="viewport"> <!-- # This is just to make sure that the website is responsive to the device that it is on. -->
 
-    <title>Seamus's Website</title>  <!-- # So title is just what is going to show up on the tab -->
+    <title>Seamus J. McNulty's Website</title>  <!-- # So title is just what is going to show up on the tab -->
     <link rel="stylesheet" href="css/styleMain.css"> <!-- This is the CSS file that defines our style -->
 
 </head>
@@ -21,26 +21,31 @@
 <!-- Top navigation bar: sits directly under the header card. Add a new <li> here for each new page. -->
 <nav id="top-nav">
     <ul id="navigation_list">
-        <li><a href="index.html"> Home </a></li>
-        <li><a href="templates/projects.html" class="nav-projects"> Personal Projects </a></li>
-        <li><a href="templates/research.html" class="nav-research"> Research </a></li>
-        <li><a href="templates/Spotify_buttons.html" class="nav-spotify"> Spotify Buttons </a></li>
+        <li><a href="/index.html"> Home </a></li>
+        <li><a href="/templates/research/3d-herschel.html" class="nav-research"> Research </a></li>
+        <li><a href="/templates/projects/projects_main.html" class="nav-projects"> Personal Projects </a></li>
+        <!-- <li><a href="templates/Spotify_buttons.html" class="nav-spotify"> Spotify Buttons </a></li> -->
     </ul>
 </nav>
+
 
 <!-- 3-column layout: left | center | right. Left and right are empty placeholders for now (photos, etc. later). -->
 <main id="home-layout">
 
     <aside class="side-column left-column">
-        <!-- Future: photo or links go here -->
-         <img scr="Images/photo_me.jpg" alt="Headshot of Seamus J. McNulty">
+
+        <img src="Images/photo_me.jpg" alt="Headshot of Seamus J. McNulty">
+
+        <div class="side-box">
+            <p> November 2022, at my sister's wedding. </p>
+        </div>
     </aside>
 
     <section class="center-box">
         <h2>Hello!</h2>
         <p>
-            Websites! What a wonderful invention for the inventive mind -- such a colorful
-            way to portray oneself. Here you have stumbled upon mine. I hope here I can 
+            Websites! What a wonderful collage for the inventive mind -- such a colorful
+            way to portray oneself. Here is mine. I hope here I can 
             lay out all my curiousities to professionals and friends alike. 
             <br>
             <br>
@@ -63,7 +68,7 @@
     <!-- Contact form: Formspree receives the submission and emails it to me. MainJavaScript.js sends it in the background so the page doesn't change. -->
     <form id="contact-form" action="https://formspree.io/f/mjyrkkzj" method="post">
         <label for="Message"> Get in contact with me! </label> <br>
-        <textarea id="Message" name="message" required placeholder="Dear Seamus, I would love to discuss the importance of ragtime on each genre of music with you. (Just as an example)" style="width: 500px; height: 100px;"></textarea> <br>
+        <textarea id="Message" name="message" required placeholder="Dear Seamus, I would love to discuss the importance of ragtime on each subsequent genre of music with you. (Just as an example)" style="width: 500px; height: 100px;"></textarea> <br>
 
         <label for="Email_add">Leave your email</label> <br>
         <!-- name="email" is special to Formspree: it makes "Reply" in your inbox go to this address -->

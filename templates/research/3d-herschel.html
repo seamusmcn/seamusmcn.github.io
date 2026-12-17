@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8"> 
+    <meta http-equiv="X-UA-Compatible" content="IE=edge"> <!-- # This is just to make sure that the website is responsive to the device that it is on. -->
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"> <!-- # This is just to make sure that the website is responsive to the device that it is on. -->
+
+    <title>Seamus J. McNulty's Website</title>  <!-- # So title is just what is going to show up on the tab -->
+    <link rel="stylesheet" href="../../css/styleMain.css"> <!-- This is the CSS file that defines our style -->
+
+</head>
+
+<header>  
+
+    <h1><center> 3D-Herschel </center></h1> 
+
+</header>
+
+<!-- Top navigation bar: sits directly under the header card. Add a new <li> here for each new page. -->
+<nav id="top-nav">
+    <ul id="navigation_list">
+        <li><a href="/index.html"> Home </a></li>
+        <li><a href="/templates/research/research_main.html" class="nav-research"> Research </a></li>
+        <li><a href="/templates/projects/projects_main.html" class="nav-projects"> Personal Projects </a></li>
+        <!-- <li><a href="templates/Spotify_buttons.html" class="nav-spotify"> Spotify Buttons </a></li> -->
+    </ul>
+</nav>
+
+    <main>
+
+
+        <section class="center-box" style="max-width: 1000px; margin: 40px auto;">
+            <h2> About </h2>
+            <p style="text-indent: 2em;"> 
+                At the start of 2022, I began astronomy research in the extragalactic field under the
+                mentorship of Prof. Katherine Whitaker at UMass Amherst. To measure the properties of a distant
+                galaxy, first photometric measurements are taken of the galaxy at different wavelengths
+                of light. After fitting templates to these observations to determine the entire spectral energy output of the galaxy,
+                the physical properties can be inferred (e.g. the star formation rate, stellar mass, dust content, age) -- in our case, using a Bayesian model, Prospector.
+                However, much of the light from star formation in galaxies is obscured by interstellar dust, 
+                making physical property inferences from ultraviolet-to-mid-infrared-only (UV-MIR) observations model dependent. 
+            </p>
+            <p style="text-indent: 2em;"> 
+                Prof. Whitaker's project added far-infrared (FIR) emission measurements from dust heated by starlight to the well-established UV-MIR 3D-HST photometric catalogs
+                to re-estimate galaxy physical properties using the full UV-to-FIR range, and determine model bias in inferences lacking FIR measurements. 
+                I joined this project when the UV-FIR 3D-Herschel catalogs were being produced, leading validation of the catalog and analysis of how far-infrared constraints
+                change the inferred properties of ~41,000 galaxies.
+                As first author, I wrote the manuscript and published it in <a href="https://doi.org/10.3847/1538-4357/ae95f3"><i>The
+                Astrophysical Journal</i></a> (2026). I also prepared all 12 catalogs for 
+                public release on <a href="https://archive.stsci.edu/hlsp/3dhst">MAST</a>, available to any scientist.
+                
+            </p>
+        </section>
+    </main>
+
+    <div class="research-layout big-img">
+
+        <img src="/Images/research/flux_comparisons.png" alt="Flux comparisons">
+
+        <section class="research-text-box">
+            <h2> 3D-Herschel UV-FIR Photometric Catalogs </h2>
+            <p style="text-indent: 2em;"> 
+                Some of the deepest far-infrared windows into the Universe lie within the CANDELS/3D-HST extragalactic
+                fields. Herschel Space Observatory's FIR images of these fields, however, are low-resolution and confusion-limited;
+                bright objects blend together, while distant ones are too faint to separate from the cosmic FIR background. To recover
+                reliable fluxes, we performed "forced photometry," using Hubble positions and model-predicted fluxes as priors to deblend each
+                source, and combined the results with the 3D-HST catalogs to form a 0.3-350 &mu;m master catalog of &sim;166,000 sources, which we call 3D-Herschel.
+
+                To verify that the photometry was correctly extracted, I cross-examined sources in each of the four fields against a heterogeneous set
+                of independent Herschel catalogs, comparing fluxes, galaxy number counts, and uncertainty-normalized residuals against Gaussian expectations.
+
+                The 3D-Herschel catalog agress well with published catalogs with mean offsets of &le; 0.3 mag at 100-250 &mu;m and most fields agreeing within 0.15 mag, 
+                indicating that the deblending was successful. I prepared all 12 catalogs for public release on MAST as a High Level Science Product.
+            </p>
+        </section>
+
+    </div>
+    
+    <div class="research-layout flipped big-img">
+
+        <section class="research-text-box">
+            <h2> Composite Spectral Energy Distributions </h2>
+            <p style="text-indent: 2em;">
+                Without FIR measurements, the modeling code Prospector estimates a galaxy's re-radiated 
+                dust emission by assuming energy balance, with the shape of that emission fixed to a log-averaged template.
+                A high-quality sample of Herschel detections is needed to test how reliably this approach traces the total infrared luminosity.
+
+                I selected galaxies well detected by Herschel and removed sources contaminated by bright interlopers, leaving an infrared-bright sample
+                of 1,118 galaxies. I then built composite SEDs of this sample from fits with and without Herschel photometry.
+
+                The FIR spectrum of the Herschel-constrained composite closely follows an independent empirical template for star-forming galaxies,
+                in contrast to the fits without Herschel data. Allowing the dust emission parameters to be free during modeling produces dust bumps that peak
+                at shorter wavelengths than the fixed template predicts. For galaxies where UV-MIR constraints underestimated dust emission, the inferred infrared luminosity is 0.3 &pm; 0.25 dex greater with Herschel FIR measurements.
+            </p>
+        </section>
+
+        <img src="/Images/research/composite_sed.png" alt="Composite SEDs">
+
+    </div>
+
+        <div class="research-layout big-img">
+
+        <img src="/Images/research/sf_sequence.png" alt="Star-Forming Sequence">
+
+        <section class="research-text-box">
+            <h2> Star-Forming Sequence </h2>
+            <p style="text-indent: 2em;">
+                One of the most robustly measured relations in galaxy evolution is the star-forming main sequence:
+                the tight correlation between stellar mass and star formation rate. Leja et al. (2022) reconciled a long-standing 
+                offset between observations and simulations using Bayesian modeling, finding a main sequence 0.2-0.5 dex below traditional 
+                estimates and implying an older, more massive Universe. That modeling, however, was limited to wavelengths of 24 &mu;m and shorter.
+
+                For a mass-complete sample of 34,443 galaxies, I compared fits that include Herschel photometry with fits using UV-MIR data 
+                alone, measuring the main sequence in four redshift bins and tracking how individual infrared-bright galaxies moved. 
+
+                The two main sequences coincide closely, deviating by 0.1 &pm; 0.07 dex on average and by no more than 0.25 dex in any stellar mass bin. 
+                This confirms that the Leja et al. (2022) offset is robust to the lack of direct FIR constraints, and that rest-frame MIR photometry alone can 
+                recover galaxy star formation rates across a wide range of properties.
+            </p>
+        </section>
+
+    </div>
+
+        <div class="research-layout flipped big-img">
+
+        <section class="research-text-box">
+            <h2> Dust Temperatures </h2>
+            <p style="text-indent: 2em;">
+                The shape of a galaxy's far-infrared dust emission is set by three parameters,
+                including the minimum radiation field heating the dust (U<sub>min</sub>). Higher values correspond to warmer dust.
+                Without far-infrared data, these parameters are typically fixed to values corresponding to cold dust. 
+                How much these fixed-template assumptions bias the dust temperatures inferred by modern Bayesian models had
+                not been systematically quantified. 
+
+                With Herschel constraints, the dust emission parameters are free to vary. I derived characteristic dust temperatures for 
+                each galaxy from its best-fit parameters and compared them across redshift with the fixed-template assumption. I also measured 
+                the ratio of the total IR to 7.7 &mu;m emission and compared it with recent JWST/MIRI measurements.
+
+                The data favor U<sub>min</sub> about 0.85 dex higher than the fixed value, implying characteristic dust temperatures of &sim; 25 K compared to the 
+                18.4 K assumed: &sim; 7 K warmer at all redshifts. The ratio of total infrared to 7.7 &mu;m emission also increases toward lower stellar masses, 
+                while fixed templates hold it constant. Fixed IR templates therefore underpredict FIR emission in the most obscured low- to intermediate-mass galaxies, a result
+                that will need confirmation from facilities such as ALMA or next-gen FIR telescopes.  
+            </p>
+        </section>
+
+        <img src="/Images/research/dust_temp.png" alt="Dust Temperatures and U_min values">
+
+    </div>
+
+    <!-- Click-to-enlarge popup: one empty box that gets filled with whichever image you click -->
+    <div id="lightbox"><img alt=""></div>
+
+    <script>
+        const lightbox = document.getElementById('lightbox');
+        const bigImg = lightbox.querySelector('img');
+
+        // Clicking any research image opens it in the popup
+        document.querySelectorAll('.research-layout img').forEach(img => {
+            img.addEventListener('click', () => {
+                bigImg.src = img.src;
+                bigImg.alt = img.alt;
+                lightbox.classList.add('open');
+            });
+        });
+
+        // Click anywhere or press Escape to close
+        lightbox.addEventListener('click', () => lightbox.classList.remove('open'));
+        document.addEventListener('keydown', e => {
+            if (e.key === 'Escape') lightbox.classList.remove('open');
+        });
+    </script>
+
+</html>
